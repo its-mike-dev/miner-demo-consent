@@ -18,7 +18,6 @@ cd outputs/miner-demo
 npm ci
 cp .env.example .env
 # Отредактируйте .env: VITE_WALLET должен быть вашим адресом XMR.
-set -a; source .env; set +a
 npm run dev:full
 ```
 
