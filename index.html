@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080c15" />
+    <meta name="description" content="Открытое демо браузерного RandomX-майнинга только с согласия посетителя." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Miner Demo — майнинг только с согласия</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar wrap">
+        <a class="brand" href="#top"><img src="/icon.svg" alt="" /><span>MINER<span class="brand-accent">/</span>DEMO</span></a>
+        <span class="topnote">ОБРАЗОВАТЕЛЬНЫЙ PoC <span class="topdot">●</span> RANDOMX</span>
+      </header>
+      <main id="top" class="wrap">
+        <section class="hero">
+          <div class="eyebrow"><span class="line"></span> ПРОЗРАЧНАЯ ВЫЧИСЛИТЕЛЬНАЯ СЕССИЯ</div>
+          <h1>Вычисления<br /><em>под вашим контролем.</em></h1>
+          <p class="lead">Демонстрация браузерного майнинга Monero. Процесс начнётся только после вашего нажатия. Вы можете остановить его в любой момент.</p>
+          <div class="hero-facts"><span>≤ 50% логических ядер</span><span>Пауза при скрытой вкладке</span><span>Без аккаунта и хранения данных</span></div>
+        </section>
+
+        <section class="console" aria-label="Панель майнинга">
+          <div class="console-head"><div><span class="eyebrow small">ПАНЕЛЬ УПРАВЛЕНИЯ</span><h2>Ваша сессия</h2></div><div class="status-pill" id="status-pill"><span class="status-light"></span><span id="status">Не запущен</span></div></div>
+          <div class="metrics" aria-live="polite">
+            <div class="metric primary"><span class="metric-label">ХЕШРЕЙТ</span><strong id="hashrate">0 <small>H/s</small></strong><span class="metric-note">реальные хеши в секунду</span></div>
+            <div class="metric"><span class="metric-label">ПРИНЯТО / ОТКЛОНЕНО</span><strong><span id="accepted">0</span> <small>/ <span id="rejected">0</span></small></strong><span class="metric-note">ответы пула</span></div>
+            <div class="metric"><span class="metric-label">ВСЕГО ШАР</span><strong id="total">0</strong><span class="metric-note">принято + отклонено</span></div>
+            <div class="metric"><span class="metric-label">АПТАЙМ</span><strong id="uptime">00:00</strong><span class="metric-note">текущая сессия</span></div>
+          </div>
+          <div class="console-bottom">
+            <div class="control-copy"><strong id="worker">Воркер: ожидание</strong><span id="message">Для запуска укажите свой XMR-кошелёк в конфигурации.</span></div>
+            <div class="buttons"><button id="start" class="button start" type="button">Начать майнинг</button><button id="stop" class="button stop" type="button" disabled>Стоп</button></div>
+          </div>
+        </section>
+
+        <section class="details" aria-label="Принципы работы">
+          <div class="detail"><span class="detail-index">01 / СОГЛАСИЕ</span><h3>Только после клика</h3><p>Автозапуска нет. Каждый новый сеанс требует отдельного действия.</p></div>
+          <div class="detail"><span class="detail-index">02 / ОГРАНИЧЕНИЕ</span><h3>Ресурсы под контролем</h3><p>Не больше половины доступных потоков. На батарее, в скрытой вкладке и на мобильных устройствах майнинг отключён.</p></div>
+          <div class="detail"><span class="detail-index">03 / ОТКРЫТОСТЬ</span><h3>Статус в реальном времени</h3><p>Хешрейт и результаты пула показываются без выдуманных значений. Кнопка «Стоп» доступна во время сессии.</p></div>
+        </section>
+      </main>
+      <footer class="wrap footer"><span>MINER/DEMO · ОТКРЫТОЕ УЧЕБНОЕ ДЕМО</span><span>RandomX · WASM · MoneroOcean</span></footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

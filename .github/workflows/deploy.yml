@@ -1,0 +1,35 @@
+name: Deploy Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_POOL_URL: ${{ secrets.VITE_POOL_URL }}
+          VITE_WALLET: ${{ secrets.VITE_WALLET }}
+          VITE_WORKER_NAME: ${{ vars.VITE_WORKER_NAME || 'browser-demo' }}
+          VITE_THREADS_MAX: ${{ vars.VITE_THREADS_MAX || '4' }}
+          VITE_ALGO: rx/0
+      - run: node scripts/write-wrangler.mjs
+        env:
+          VITE_POOL_URL: ${{ secrets.VITE_POOL_URL }}
+          VITE_WALLET: ${{ secrets.VITE_WALLET }}
+          VITE_ALGO: rx/0
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT || 'consent-miner-demo' }}
+      - run: npx wrangler pages deploy dist --project-name "${CF_PAGES_PROJECT}"
+        env:
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT || 'consent-miner-demo' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
